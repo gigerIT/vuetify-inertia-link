@@ -121,6 +121,22 @@ Non-GET requests are supported. Like Inertia's official `<Link>`, non-GET visits
 </template>
 ```
 
+With Inertia 3.10 or newer, `method: 'query'` sends `data` in the request body instead of the URL, for filters that are too large for a query string. Your server must support the `QUERY` method, for example with the Laravel adapter 3.6 or newer. The filters are not part of the URL, so they are lost when the page is refreshed or shared.
+
+```vue
+<template>
+  <v-btn
+    :to="{
+      href: '/products',
+      method: 'query',
+      data: { categories: ['Keyboards', 'Monitors'] },
+    }"
+  >
+    Filter products
+  </v-btn>
+</template>
+```
+
 Supported descriptor fields:
 
 - `href`, `method`, `data`, `replace`, `preserveScroll`, `preserveState`, `preserveUrl`, `preserveErrors`
@@ -133,7 +149,7 @@ Visit options are handled by Inertia. For example, use `reset: ['users']` when c
 
 ## Optimistic Updates
 
-Pass an `optimistic` callback on a non-GET descriptor to update page props immediately. Inertia handles the server response and rolls back the update if the request fails.
+Pass an `optimistic` callback on a `post`, `put`, `patch`, or `delete` descriptor to update page props immediately. Inertia handles the server response and rolls back the update if the request fails.
 
 ```vue
 <template>
@@ -154,7 +170,7 @@ Pass an `optimistic` callback on a non-GET descriptor to update page props immed
 
 When omitted, `async` and `showProgress` use Inertia's defaults, including asynchronous optimistic requests with progress enabled. Explicit values take priority over those defaults.
 
-Optimistic GET descriptors throw an error before starting a visit. Inertia 3.8.0 can consume a shared GET prefetch without running optimistic rollback when that prefetch fails, even if another link started it. Use a non-GET method for optimistic actions.
+Optimistic GET and QUERY descriptors throw an error before starting a visit. Inertia can consume a shared prefetch without running optimistic rollback when that prefetch fails, even if another link started it.
 
 ## Wayfinder
 
@@ -202,7 +218,7 @@ When `href` is a Wayfinder object and `instant` is `true`, this package uses the
 
 ## Prefetching
 
-`mount` and `click` prefetch modes are supported for GET links through Vuetify's `to` prop. Inertia rejects prefetching for non-GET requests.
+`mount` and `click` prefetch modes are supported for GET links and, with Inertia 3.10 or newer, QUERY links through Vuetify's `to` prop. Inertia rejects prefetching for other methods.
 
 `invalidateCacheTags` is passed consistently to the prefetch and the visit so Inertia can reuse the cached response. Inertia invalidates those tags only when the visit succeeds; prefetching alone does not invalidate them.
 

@@ -203,7 +203,7 @@ describe('VuetifyInertiaLink', () => {
         const { link, scope } = createUseLinkResult({ ...descriptor, optimistic });
 
         try {
-            expect(() => link.navigate(clickEvent())).toThrow('Optimistic links require a non-GET method');
+            expect(() => link.navigate(clickEvent())).toThrow('Optimistic links cannot use the GET or QUERY method');
             expect(router.prefetch).not.toHaveBeenCalled();
             expect(router.visit).not.toHaveBeenCalled();
             expect(optimistic).not.toHaveBeenCalled();
