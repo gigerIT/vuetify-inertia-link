@@ -25,6 +25,13 @@ Install dependencies from lockfile:
 npm ci
 ```
 
+Update the lockfile with npm 11, the version CI's Node 24 ships; npm 10 fails here with
+`Cannot read properties of null (reading 'edgesOut')`:
+
+```sh
+npx npm@11 update
+```
+
 Install published package in consuming project:
 
 ```sh
