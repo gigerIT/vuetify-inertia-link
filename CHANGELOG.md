@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.2](https://github.com/gigerIT/vuetify-inertia-link/compare/v3.2.1...v3.2.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* reject optimistic QUERY links that could skip rollback ([e3b76b4](https://github.com/gigerIT/vuetify-inertia-link/commit/e3b76b4fb34e37c5ce19a5efdba1e309d1a5126f))
+* reject optimistic QUERY links that could skip rollback ([a1f55e3](https://github.com/gigerIT/vuetify-inertia-link/commit/a1f55e32baf3f7d61460d737f8d35e9fada41636))
+
 ## [3.2.1](https://github.com/gigerIT/vuetify-inertia-link/compare/v3.2.0...v3.2.1) (2026-12-27)
 
 
