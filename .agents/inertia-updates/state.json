@@ -1,26 +1,26 @@
 {
     "schema_version": 1,
     "last_run": {
-        "id": "20261003T135801Z",
-        "started_at": "2026-10-03T13:58:01Z",
-        "finished_at": "2026-10-03T14:35:05Z",
+        "id": "20261227T090201Z",
+        "started_at": "2026-12-27T09:02:01Z",
+        "finished_at": "2026-12-27T09:08:14.280Z",
         "mode": "implement",
         "status": "complete",
         "scan_complete": true,
-        "summary": "Full v3 baseline through 3.8.0 and pinned docs cf513d8: implemented missing visit options/callbacks, upstream target handling, coherent 3.8.0 floors, consumer docs and real-dependency regression coverage. Deferred DOM hover hooks and absolute active-URL normalization.",
-        "report": "runs/20261003T135801Z.md",
+        "summary": "Reviewed Inertia 3.9.0-3.12.0. Extended the optimistic guard to QUERY and documented QUERY links; other changes are delegated or outside this package.",
+        "report": "runs/20261227T090201Z.md",
         "verification": {
             "status": "passed",
-            "summary": "25 tests passed in the main checkout and each supported Vuetify/Vue minimum fixture; published exports/types, SSR smoke, dependency trees, package dry run and diff checks passed. Rejected the planned 3.5.0 floor after reproducing its prefetch cache mismatch; required the first released upstream fix, 3.8.0."
+            "summary": "33 tests pass on the locked versions, Vuetify 4.0.0/Vue 3.5.0, Vuetify 3.5.14/Vue 3.5.48 and Inertia 3.10.0. Inertia 3.8.0 passes without the QUERY cases. Vuetify 3.5.14/Vue 3.3.0 passes only when the fixture works around the upstream usePage() defect."
         }
     },
-    "last_successful_run": "20261003T135801Z",
+    "last_successful_run": "20261227T090201Z",
     "checkpoint": {
-        "captured_at": "2026-10-03T14:00:53Z",
+        "captured_at": "2026-12-27T09:02:01Z",
         "docs": {
             "repository": "inertiajs/docs",
             "ref": "main",
-            "revision": "cf513d8ffc80d2f110a5d295b9b8aa051a92c822"
+            "revision": "e39f7ad450a4ff218e806df7dc1150413c637761"
         },
         "inertia": {
             "repository": "inertiajs/inertia",
@@ -88,6 +88,26 @@
                 "v3.8.0": {
                     "revision": "0e8cc0c3638036c95ae2fd402b38a84108556079",
                     "notes_sha256": "42e776207f21ca67d05e8077d43366b4814eeee1261e24ba75aeafef1dba7481"
+                },
+                "v3.9.0": {
+                    "revision": "35da933ce785ffb7d05d5a56a18bd8c8c983248e",
+                    "notes_sha256": "a29606f9a6b8c2d1a3a565b1653ebad8ac13a3f9cf31e40d58d7f17492d8cb85"
+                },
+                "v3.9.1": {
+                    "revision": "e36ead235b3d395e0857ade3793b000175622ae2",
+                    "notes_sha256": "81e087bdc4515dd97c115c3a413f136fc7d9281c88bcc518996836890e761a4e"
+                },
+                "v3.10.0": {
+                    "revision": "e3b7502f689f0ddfcb3610fb8b5edfcadd163551",
+                    "notes_sha256": "df33ade0ec46c66b05301c603ceb9b326cbfca399c5a8f1244cf9f34a2558412"
+                },
+                "v3.11.0": {
+                    "revision": "f3125577a9e5a5a8bcdecffefc2e6577282f7868",
+                    "notes_sha256": "04ab06676999eab72976e3dc552d0e21edca53c6ef27974ee07b1c2093f1e032"
+                },
+                "v3.12.0": {
+                    "revision": "f5f54f032fb6f010e017c6608c5f7a2f463977f5",
+                    "notes_sha256": "d11667717eb5210f8634428da6345e40d1f8dfcb621432b75c440be6364c7600"
                 }
             }
         },
@@ -96,43 +116,43 @@
                 "ranges": {
                     "dependencies": "^3.8.0"
                 },
-                "locked": "3.8.0",
-                "reviewed": "3.8.0"
+                "locked": "3.12.0",
+                "reviewed": "3.12.0"
             },
             "@inertiajs/vue3": {
                 "ranges": {
                     "peerDependencies": "^3.8.0",
                     "devDependencies": "^3.8.0"
                 },
-                "locked": "3.8.0",
-                "reviewed": "3.8.0"
+                "locked": "3.12.0",
+                "reviewed": "3.12.0"
             },
             "vue": {
                 "ranges": {
                     "peerDependencies": "^3.0.0",
                     "devDependencies": "^3.0.0"
                 },
-                "locked": "3.5.29"
+                "locked": "3.5.48"
             },
             "vuetify": {
                 "ranges": {
                     "peerDependencies": "^3.5.14 || ^4.0.0",
                     "devDependencies": "^4.0.0"
                 },
-                "locked": "4.0.0"
+                "locked": "4.4.1"
             }
         },
         "local": {
-            "head": "c0ffbb10ff07b6e8587383918e57a79ead949120",
+            "head": "a1f55e32baf3f7d61460d737f8d35e9fada41636",
             "files_sha256": {
-                "index.js": "6350b1e7eba14711582e89f23256e623772538c2b33af382dec33060e2addc08",
+                "index.js": "668d78f5eaa2242eed67d8d7fb6e95bb98a1dcd4445cb425ca39d34c0fdbd0f6",
                 "index.d.ts": "a79ce60e4ecf5083bd01469f1c68b7a7c57731402bdb389b77b26b98ccd22394",
-                "README.md": "bebab41ec89c09daf26bcc12c1e1400f79e78a1d57059953487a09d76a456160",
-                "package.json": "5cad6dfe743ac117f5c8efd15ef1ddedd6105b9428953742fbe0e664c7e53b3b",
-                "package-lock.json": "9d85b90b488ba6c855aa130edc3511f3ac920a70ddf74773f279f878ccb6abf7",
+                "README.md": "8c5a3baec162c625d4ced8a7154213ae24573035854cde700859421d683609e9",
+                "package.json": "c2e102b6ae5a7471b4f6b496c0b125d90d333041bd7134e2f3ba3e09c35a9b3a",
+                "package-lock.json": "206bb18ced136600ad675d985ccaeb0d669037c2e64bd43babcc0895ab90aade",
                 "vitest.config.js": "3812721473e5b5f9f2181b7618204706b97633e48b8d017f5f019e5b9ec406c0",
-                "tests/index.test.js": "b6076a121a15335e1a445a01a4b8fab7108c011408663ae4a43de761718e602a",
-                "tests/integration.test.js": "c94e9cfd81cf580f63de71cc62c9a53a20f22f8a838dc0e15f0e5374563dd223"
+                "tests/index.test.js": "7b137725366f7962760eb8810bbc44b0887215f4ce6025242d91cbd947d468f7",
+                "tests/integration.test.js": "1ef20f35f460b598bd161d4869f24417fb43b51a3c05ffb4adbd25e777e21494"
             }
         }
     },
@@ -284,7 +304,7 @@
             "id": "released-dependency-fixes",
             "status": "implemented",
             "summary": "Released dependency fixes.",
-            "reason": "both packages are locked to 3.8.0 with coherent `^3.8.0` minimums. Inherit query parser hardening (3.1.0), undefined option handling (3.1.1), instant scroll (3.3.1), transitions (3.5.0/3.7.1), background request handling and instant once props (3.7.0), cancelled prefetch cleanup and stale optimistic response handling (3.8.0). No local core workaround.",
+            "reason": "Core and the Vue adapter are locked to 3.12.0 with unchanged ^3.8.0 minimums. Router, history and security fixes through 3.12.0 are inherited.",
             "sources": [
                 "https://github.com/inertiajs/inertia/releases"
             ],
@@ -294,7 +314,7 @@
                 "tests/integration.test.js"
             ],
             "first_seen_run": "20261003T135801Z",
-            "last_reviewed_run": "20261003T135801Z"
+            "last_reviewed_run": "20261227T090201Z"
         },
         "prefetch-contract": {
             "id": "prefetch-contract",
@@ -334,7 +354,7 @@
             "next_action": "Recheck released Vuetify RouterLink.useLink consumers for bound DOM hooks; retain documented mount/click behavior.",
             "revisit_when": "Vuetify exposes hover/mousedown hooks through this seam, or a new public integration contract is authorized.",
             "first_seen_run": "20261003T135801Z",
-            "last_reviewed_run": "20261003T135801Z"
+            "last_reviewed_run": "20261227T090201Z"
         },
         "wayfinder-instant-visits": {
             "id": "wayfinder-instant-visits",
@@ -408,7 +428,7 @@
             "next_action": "Retain documented relative URL usage; specify an origin and SSR matching policy before changing active-state semantics.",
             "revisit_when": "An explicit cross-origin/SSR normalization policy is chosen, or Inertia publishes a suitable active-link helper.",
             "first_seen_run": "20261003T135801Z",
-            "last_reviewed_run": "20261003T135801Z"
+            "last_reviewed_run": "20261227T090201Z"
         },
         "global-defaults-and-events": {
             "id": "global-defaults-and-events",
@@ -450,9 +470,9 @@
             "id": "public-helper-review",
             "status": "not-applicable",
             "summary": "Public helper review.",
-            "reason": "new partial-prop, head/layout, JSON and explicitly internal interceptor exports do not replace this link seam. `isPathOrSubPath` matches dotted prop names, not URLs. `shouldIntercept` adoption is tracked separately.",
+            "reason": "New exports through 3.12.0 (configureLive, propRefreshes, socketId, observeFormChanges) do not replace this link seam. No public active-link helper exists.",
             "sources": [
-                "https://github.com/inertiajs/inertia/blob/0e8cc0c3638036c95ae2fd402b38a84108556079/packages/core/src/index.ts"
+                "https://github.com/inertiajs/inertia/blob/v3.12.0/packages/core/src/index.ts"
             ],
             "local_evidence": [
                 "index.js",
@@ -461,7 +481,7 @@
                 "tests/integration.test.js"
             ],
             "first_seen_run": "20261003T135801Z",
-            "last_reviewed_run": "20261003T135801Z"
+            "last_reviewed_run": "20261227T090201Z"
         },
         "client-setup-documentation": {
             "id": "client-setup-documentation",
@@ -484,12 +504,11 @@
             "summary": "Application only features.",
             "reason": "standalone useHttp, Form generics/state/cancellation, Deferred rescue/reloading, WhenVisible/WhenMounted, polling modes, layouts/head, server response APIs, SSR tooling, auth/CSRF policies and other adapters stay with application dependencies. Shared router effects were reviewed separately above.",
             "sources": [
-                "https://github.com/inertiajs/docs/blob/cf513d8ffc80d2f110a5d295b9b8aa051a92c822/docs.json",
                 "https://github.com/inertiajs/inertia/releases"
             ],
             "local_evidence": [],
             "first_seen_run": "20261003T135801Z",
-            "last_reviewed_run": "20261003T135801Z"
+            "last_reviewed_run": "20261227T090201Z"
         },
         "prefetch-error-callback-identity": {
             "id": "prefetch-error-callback-identity",
@@ -507,6 +526,138 @@
             ],
             "first_seen_run": "20261003T135801Z",
             "last_reviewed_run": "20261003T135801Z"
+        },
+        "query-method-links": {
+            "id": "query-method-links",
+            "status": "implemented",
+            "summary": "QUERY method links and prefetches.",
+            "reason": "Inertia 3.10.0 added QUERY. Method, body data and prefetches pass through; documented with its 3.10 requirement and tested against the real router. The 3.8 floor stays.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3328"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "optimistic-query-prefetch-rollback": {
+            "id": "optimistic-query-prefetch-rollback",
+            "status": "implemented",
+            "summary": "Optimistic QUERY visits can skip rollback.",
+            "reason": "QUERY is prefetchable, and a visit consuming a failed prefetch never rolls back. The existing optimistic GET guard now includes QUERY. The router path is unchanged for GET in 3.12.0.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/blob/v3.12.0/packages/core/src/prefetched.ts"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "relative-link-resolution": {
+            "id": "relative-link-resolution",
+            "status": "already-supported",
+            "summary": "Relative link URLs resolve against the current page.",
+            "reason": "Fixed upstream inside mergeDataIntoQueryString, which this package calls.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3358",
+                "https://github.com/inertiajs/inertia/pull/3453"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "get-query-dates": {
+            "id": "get-query-dates",
+            "status": "already-supported",
+            "summary": "Date values in GET query strings.",
+            "reason": "Fixed upstream inside mergeDataIntoQueryString, which this package calls.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3399"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "prefetch-visit-interruption": {
+            "id": "prefetch-visit-interruption",
+            "status": "already-supported",
+            "summary": "Visits served from the prefetch cache can be interrupted.",
+            "reason": "Router behavior. A visit cancelled while waiting on a prefetch calls onFinish without onStart, so isLoading can count below zero; Vuetify 4.4 does not read isLoading. Revisit if it does.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3360"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "prefetch-cache-lifetime": {
+            "id": "prefetch-cache-lifetime",
+            "status": "already-supported",
+            "summary": "Long cacheFor values and cache clearing with history.",
+            "reason": "Router behavior; the adapter only passes cacheFor.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3395",
+                "https://github.com/inertiajs/inertia/pull/3307"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "live-props": {
+            "id": "live-props",
+            "status": "not-applicable",
+            "summary": "Live props.",
+            "reason": "Configured in createInertiaApp; no link option.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/pull/3232"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
+        },
+        "use-page-stale-before-vue-3-5": {
+            "id": "use-page-stale-before-vue-3-5",
+            "status": "deferred",
+            "summary": "usePage() goes stale before Vue 3.5 after its first caller unmounts.",
+            "reason": "Upstream defect reproduced with only Vue 3.3.0/3.4.38 and @inertiajs/vue3 3.12.0; passes on Vue 3.5.0. Active link state reads usePage().url. No local workaround. Compatibility fixtures below Vue 3.5 must call usePage() once outside a component.",
+            "sources": [
+                "https://github.com/inertiajs/inertia/blob/v3.12.0/packages/vue3/src/app.ts"
+            ],
+            "local_evidence": [
+                "index.js",
+                "README.md",
+                "tests/integration.test.js"
+            ],
+            "next_action": "Report upstream once authorized, then recheck usePage() on Vue below 3.5.",
+            "revisit_when": "Inertia detaches the shared usePage() computed values from the calling component, or this package raises its Vue minimum to 3.5.",
+            "first_seen_run": "20261227T090201Z",
+            "last_reviewed_run": "20261227T090201Z"
         }
     }
 }
