@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.1](https://github.com/gigerIT/vuetify-inertia-link/compare/v3.2.0...v3.2.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* prevent $route warnings on Vuetify links without Vue Router ([5b63ccc](https://github.com/gigerIT/vuetify-inertia-link/commit/5b63ccce0c2886294e0178fe929c7ada823c7157))
+* prevent $route warnings on Vuetify links without Vue Router ([6d2e9a2](https://github.com/gigerIT/vuetify-inertia-link/commit/6d2e9a2f812d3fd1b24b6b1525ed0f073a26cab5))
+
 ## [3.2.0](https://github.com/gigerIT/vuetify-inertia-link/compare/v3.1.0...v3.2.0) (2026-10-03)
 
 
