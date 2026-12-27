@@ -44,10 +44,11 @@ Install peer dependencies in consuming project when needed:
 npm install vue @inertiajs/vue3 vuetify
 ```
 
-Run configured test script:
+Run configured test script, or one test file:
 
 ```sh
 npm test
+npm test -- tests/index.test.js
 ```
 
 Preview package contents before publish:
