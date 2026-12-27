@@ -1,6 +1,6 @@
 {
   "name": "vuetify-inertia-link",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "Vue 3 plugin to use Inertiajs links within Vuetify components.",
   "main": "index.js",
   "types": "./index.d.ts",
