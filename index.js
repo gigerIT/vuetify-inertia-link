@@ -100,10 +100,10 @@ function isUrlActive(currentUrl, href, exact) {
 }
 
 function createLinkOptions(link, method, data, replace) {
-    // Inertia 3.8 skips rollback when consuming a failed GET prefetch.
+    // Inertia skips rollback when a visit consumes a failed prefetch, which only GET and QUERY support.
     // Other links can populate that cache, so disabling local prefetch is insufficient.
-    if (method === 'get' && link.optimistic) {
-        throw new Error('Optimistic links require a non-GET method to avoid consuming prefetched requests.');
+    if (['get', 'query'].includes(method) && link.optimistic) {
+        throw new Error('Optimistic links cannot use the GET or QUERY method, because they could consume prefetched requests.');
     }
 
     return {

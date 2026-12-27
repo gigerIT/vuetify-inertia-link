@@ -270,14 +270,15 @@ describe('real Inertia and Vuetify integration', () => {
         expect(cached.staleTimestamp - Date.now()).toBeGreaterThan(90000);
     });
 
-    it('rejects an optimistic GET before it can consume another link\'s prefetch', async () => {
+    it.each(['get', 'query'])('rejects an optimistic %s visit before it can consume another link\'s prefetch', async method => {
         const onFinish = vi.fn();
-        await mountLink({ href: '/reports', prefetch: 'mount', cacheFor: '1m' });
+        await mountLink({ href: '/reports', method, prefetch: 'mount', cacheFor: '1m' });
         await vi.waitFor(() => expect(requests).toHaveLength(1));
 
         // The prefetch remains in flight when a different descriptor becomes optimistic.
         target.value = {
             href: '/reports',
+            method,
             optimistic: props => ({ count: props.count + 1 }),
             onFinish,
         };
@@ -289,10 +290,10 @@ describe('real Inertia and Vuetify integration', () => {
             click();
             // The independent prefetch can still finish and populate the cache.
             requests[0].resolve(pageResponse('/reports'));
-            await vi.waitFor(() => expect(router.getCached('/reports')).not.toBeNull());
+            await vi.waitFor(() => expect(router.getCached('/reports', { method })).not.toBeNull());
 
             expect(onComponentError).toHaveBeenCalledWith(
-                expect.objectContaining({ message: expect.stringContaining('Optimistic links require a non-GET method') }),
+                expect.objectContaining({ message: expect.stringContaining('Optimistic links cannot use the GET or QUERY method') }),
                 expect.anything(),
                 expect.any(String),
             );
@@ -372,5 +373,23 @@ describe('real Inertia and Vuetify integration', () => {
         requests[1].resolve(pageResponse('/start'));
         await vi.waitFor(() => expect(onFinish).toHaveBeenCalledOnce());
         expect(router.getCached('/reports', { headers: { ...headers }, invalidateCacheTags })).toBeNull();
+    });
+
+    it('reuses a click prefetch for a QUERY link and sends its data in the body', async () => {
+        const onFinish = vi.fn();
+        const data = { brand: 'Acme' };
+        await mountLink({ href: '/products', method: 'query', data, prefetch: 'click', cacheFor: '1m', onFinish });
+
+        expect(host.querySelector('a').getAttribute('href')).toBe('#');
+        click();
+        await vi.waitFor(() => expect(requests).toHaveLength(1));
+        expect(requests[0].config).toMatchObject({ method: 'query', data });
+        expect(new URL(requests[0].config.url).search).toBe('');
+
+        requests[0].resolve(pageResponse('/products'));
+        await vi.waitFor(() => expect(onFinish).toHaveBeenCalledOnce());
+
+        expect(usePage().url).toBe('/products');
+        expect(requests).toHaveLength(1);
     });
 });
