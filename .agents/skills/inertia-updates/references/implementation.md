@@ -65,10 +65,11 @@ coverage in the existing Vue-setup harness for affected behavior, and run
 `npm test` (or the configured equivalent once scripts change). Do not invent a
 lint/build/type-check command the project does not define.
 
-The existing tests mock the Vue router but use real core helpers. They can prove
+`tests/index.test.js` mocks the Vue router but uses real core helpers. It can prove
 forwarded options and lifecycle behavior, not that a mocked option has the
 promised effect in the real router or rendered Vuetify component. Check published
-exports/types for new APIs; use a focused real-dependency consumer fixture when
+exports/types for new APIs; extend `tests/integration.test.js`, which mounts real
+Vuetify components with the real router and a controlled HTTP client, when
 event forwarding, router scheduling, dependency identity, or rendering is in
 doubt. Test the affected minimum and selected current version, plus each
 advertised Vuetify major when its integration is changed. Keep compatibility
