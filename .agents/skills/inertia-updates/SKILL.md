@@ -39,7 +39,7 @@ current compatibility envelope are known.
 
 ## 2. Collect an upstream delta
 
-Read [sources.md](references/sources.md). Use the configured `inertia_docs` MCP
+Read [sources.md](references/sources.md). Use the configured `laravel_docs` MCP
 for discovery and explanations, then pin evidence to official docs revisions
 and released package source. Use its documented fallback when unavailable.
 

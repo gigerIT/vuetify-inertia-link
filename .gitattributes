@@ -1,9 +1,14 @@
 # Exclude repository-only files from git archive exports
+/.agents/ export-ignore
+/.claude/ export-ignore
+/.codex/ export-ignore
 /.github/ export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore
+/.mcp.json export-ignore
 /.release-please-manifest.json export-ignore
 /release-please-config.json export-ignore
+/AGENTS.md export-ignore
 /CHANGELOG.md export-ignore
 /README.md export-ignore
 

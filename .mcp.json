@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "laravel_docs": {
+      "type": "http",
+      "url": "https://laravel.com/mcp"
+    }
+  }
+}

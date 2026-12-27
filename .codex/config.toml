@@ -1,4 +1,3 @@
-[mcp_servers.inertia_docs]
-url = "https://inertiajs.com/docs/mcp"
-http_headers = { "User-Agent" = "vuetify-inertia-link-docs-check/1.0" }
-enabled_tools = ["search_inertia_js_documentation", "query_docs_filesystem_inertia_js_documentation"]
+[mcp_servers.laravel_docs]
+url = "https://laravel.com/mcp"
+enabled_tools = ["search_laravel_docs", "read_laravel_doc", "get_laravel_site_index"]
