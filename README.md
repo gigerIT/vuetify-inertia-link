@@ -1,5 +1,9 @@
 # vuetify-inertia-link
 
+[![Latest Version on npm](https://img.shields.io/npm/v/vuetify-inertia-link.svg?style=for-the-badge)](https://www.npmjs.com/package/vuetify-inertia-link)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/gigerit/vuetify-inertia-link/release.yml?branch=master&label=tests&style=for-the-badge)](https://github.com/gigerit/vuetify-inertia-link/actions?query=workflow%3Arelease-please+branch%3Amaster)
+[![Total Downloads](https://img.shields.io/npm/dt/vuetify-inertia-link.svg?style=for-the-badge)](https://www.npmjs.com/package/vuetify-inertia-link)
+
 Use Vuetify components with Inertia navigation.
 
 This plugin registers a `RouterLink` compatibility component so Vuetify's `to` prop works in Inertia apps without Vue Router.
