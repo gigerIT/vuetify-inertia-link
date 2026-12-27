@@ -31,17 +31,7 @@ vi.mock('@inertiajs/vue3', () => ({
 const { default: VuetifyInertiaLink } = await import('../index.js');
 
 function getRouterLink() {
-    let component;
-
-    VuetifyInertiaLink.install({
-        component(name, value) {
-            if (name === 'RouterLink') {
-                component = value;
-            }
-        },
-    });
-
-    return component;
+    return createApp({}).use(VuetifyInertiaLink).component('RouterLink');
 }
 
 function createUseLinkResult(to, extraProps = {}) {
@@ -103,6 +93,17 @@ beforeEach(() => {
 describe('VuetifyInertiaLink', () => {
     it('registers a RouterLink compatibility component', () => {
         expect(getRouterLink()).toHaveProperty('useLink');
+    });
+
+    it('keeps an existing $route', () => {
+        const app = createApp({});
+        const route = { path: '/existing' };
+        // Vue Router defines a getter without a setter.
+        Object.defineProperty(app.config.globalProperties, '$route', { get: () => route });
+
+        app.use(VuetifyInertiaLink);
+
+        expect(app.config.globalProperties.$route).toBe(route);
     });
 
     it('visits simple GET links and exposes active state', () => {

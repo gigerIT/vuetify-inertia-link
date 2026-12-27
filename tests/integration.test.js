@@ -3,6 +3,7 @@ import { createApp, h, nextTick, shallowRef } from 'vue';
 import { config, createInertiaApp, http, router, usePage } from '@inertiajs/vue3';
 import { createVuetify } from 'vuetify';
 import { VBtn } from 'vuetify/components/VBtn';
+import { VCard } from 'vuetify/components/VCard';
 import { VListItem } from 'vuetify/components/VList';
 import VuetifyInertiaLink from '../index.js';
 
@@ -121,6 +122,14 @@ afterAll(() => {
 });
 
 describe('real Inertia and Vuetify integration', () => {
+    it('renders links without Vue warnings when Vue Router is absent', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        await mountLink('/reports', { component: VCard });
+
+        expect(host.querySelector('a').getAttribute('href')).toBe('/reports');
+        expect(warn).not.toHaveBeenCalled();
+    });
+
     it.each([['VBtn', VBtn], ['VListItem', VListItem]])('%s preserves browser targets and visit cancellation', async (_name, component) => {
         const onBefore = vi.fn(() => false);
         const onStart = vi.fn();
