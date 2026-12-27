@@ -166,6 +166,13 @@ function createVisitOptions(link, baseOptions, setLoading) {
 
 const VuetifyInertiaLink = {
     install(app) {
+        const { globalProperties } = app.config;
+
+        // Vuetify reads `$route` while rendering links; without Vue Router, Vue warns that it is undefined.
+        if (!('$route' in globalProperties)) {
+            globalProperties.$route = undefined;
+        }
+
         app.component('RouterLink', {
             useLink(props) {
                 const inFlightCount = shallowRef(0);
