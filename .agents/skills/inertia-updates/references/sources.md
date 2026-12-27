@@ -3,9 +3,11 @@
 ## Documentation MCP
 
 The project config is `.codex/config.toml`, server `inertia_docs`, Streamable
-HTTP endpoint `https://inertiajs.com/docs/mcp`. Verified on 2026-10-03 with an
-initialize handshake, tool discovery, and a documentation search. The server
-identifies itself as **Inertia.js Documentation**. No credential is configured.
+HTTP endpoint `https://inertiajs.com/docs/mcp`. No credential is configured.
+The endpoint stopped serving MCP when the docs moved to
+`https://laravel.com/inertia/docs` (checked 2026-12-27: it redirects there, and
+the target rejects MCP requests). Until the config names a working server, use
+the official fallback below.
 
 Codex loads project MCP configuration for trusted projects. Start a new session
 in this repo after adding the config; `codex mcp get inertia_docs` inspects the
